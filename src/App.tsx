@@ -1,47 +1,50 @@
-import {Routes, Route, Navigate} from 'react-router-dom';
-import Home from './pages/home/Home';
-import NewPatient from './pages/newPatient/NewPatient';
-import PatientList from './pages/patientList/PatientList';
-import 'bootstrap/dist/css/bootstrap.min.css';
-import MainLayout from "./layout/MainLayout";
-import LoginForm from "./components/auth/LoginForm";
-import React from "react";
-import RegistrationPage from "./pages/registration/Registration";
-import Queue from "./components/queue/Queue";
-import DoctorList from "./pages/doctorList/DoctorList";
-import MedicalCard from './pages/medicalCard/PatientMedicalCard';
-import {TokenStorageService} from './service/auth/TokenStorageService';
-import ResetPasswordForm from "./components/auth/ResetPasswordForm";
-import EditingMedicalRecord from './pages/editingMedicalRecord/EditingMedicalRecord';
-import DoctorRegistrationForm from './components/auth/DoctorRegistrationForm';
-import PatientPage from "./pages/patient/PatientPage";
-import DoctorPage from "./pages/doctor/DoctorPage";
+"use client";
 
-const App: React.FC = () => {
-  const tokenStorageService = new TokenStorageService();
-  const isAuthenticated = Boolean(tokenStorageService.getToken());
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { MainLayout } from "@/components/layout/MainLayout";
+import { LoginPage } from "@/pages/auth/LoginPage";
+import { RegisterPage } from "@/pages/auth/RegisterPage";
+import { ResetPasswordPage } from "@/pages/auth/ResetPasswordPage";
+import { HomePage } from "@/pages/HomePage";
+import { PatientListPage } from "@/pages/PatientListPage";
+import { PatientCreatePage } from "@/pages/PatientCreatePage";
+import { PatientDetailPage } from "@/pages/PatientDetailPage";
+import { MedicalCardPage } from "@/pages/MedicalCardPage";
+import { DoctorListPage } from "@/pages/DoctorListPage";
+import { DoctorDetailPage } from "@/pages/DoctorDetailPage";
+import { QueuePage } from "@/pages/QueuePage";
+import { useAuth } from "@/hooks/useAuth";
+
+const App = () => {
+  const { isAuthenticated } = useAuth();
+  const location = useLocation();
+
+  const publicRoutes = ["/login", "/register", "/password/reset"];
+
+  if (isAuthenticated() && publicRoutes.includes(location.pathname)) {
+    return <Navigate to="/" replace />;
+  }
 
   return (
     <Routes>
-      {isAuthenticated ? (
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+      <Route path="/password/reset" element={<ResetPasswordPage />} />
+
+      {isAuthenticated() ? (
         <Route path="/" element={<MainLayout />}>
-          <Route path="/" element={<Home />} />
-          <Route path="/doctors" element={<DoctorList />} />
-          <Route path="/doctor/:doctorId" element={<DoctorPage />} />
-          <Route path="/patients" element={<PatientList />} />
-          <Route path="/patient/:patientId" element={<PatientPage />} />
-          <Route path="/medicalCard/:patientId" element={<MedicalCard />} />
-          <Route path="/editingMedicalCard/:patientId" element={<EditingMedicalRecord />} />
-          <Route path="/patient/new" element={<NewPatient />} />
-          <Route path="/queue/:scheduleId" element={<Queue />} />
-          <Route path="/register/doctor" element={<DoctorRegistrationForm />} />
+          <Route index element={<HomePage />} />
+          <Route path="patients" element={<PatientListPage />} />
+          <Route path="patient/new" element={<PatientCreatePage />} />
+          <Route path="patient/:patientId" element={<PatientDetailPage />} />
+          <Route path="medicalCard/:patientId" element={<MedicalCardPage />} />
+          <Route path="doctors" element={<DoctorListPage />} />
+          <Route path="doctor/:doctorId" element={<DoctorDetailPage />} />
+          <Route path="queue" element={<QueuePage />} />
         </Route>
       ) : (
-        <Route path="*" element={<Navigate to="/" />} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
       )}
-      <Route path="/" element={<LoginForm />} />
-      <Route path="/register" element={<RegistrationPage />} />
-      <Route path="/password/reset" element={<ResetPasswordForm />} />
     </Routes>
   );
 };
