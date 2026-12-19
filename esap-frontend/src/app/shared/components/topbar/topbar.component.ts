@@ -1,0 +1,87 @@
+import { Component, inject, signal } from '@angular/core';
+import { NgIf } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { Doctor } from '../../../core/models/doctor.models';
+import { DoctorService } from '../../../core/services/doctor.service';
+import { AccountMenuComponent } from '../account-menu/account-menu.component';
+
+@Component({
+  selector: 'app-topbar',
+  standalone: true,
+  imports: [RouterLink, AccountMenuComponent, NgIf],
+  template: `
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-brand">
+          <a routerLink="/" class="brand-link">ЕСАП</a>
+        </div>
+        <div class="topbar-spacer"></div>
+        <div class="topbar-doctor" *ngIf="doctor()">
+          <span class="doctor-name">{{ doctor()?.lastName }} {{ doctor()?.firstName }}</span>
+          <span class="doctor-spec">{{ doctor()?.specialization }}</span>
+        </div>
+        <app-account-menu class="topbar-account" />
+      </div>
+    </header>
+  `,
+  styles: [
+    `
+      .topbar {
+        position: fixed;
+        top: 0;
+        left: 250px;
+        right: 0;
+        height: 60px;
+        background: #ffffff;
+        border-bottom: 1px solid #e5e7eb;
+        z-index: 15;
+      }
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 100%;
+        padding: 0 1.5rem;
+      }
+      .brand-link {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #111827;
+        text-decoration: none;
+      }
+      .topbar-spacer {
+        flex: 1;
+        max-width: 400px;
+      }
+      .topbar-doctor {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin-right: 1rem;
+        font-size: 0.875rem;
+      }
+      .doctor-name {
+        color: #111827;
+        font-weight: 500;
+      }
+      .doctor-spec {
+        color: #6b7280;
+        font-size: 0.75rem;
+      }
+      .topbar-account {
+        margin-left: auto;
+      }
+    `,
+  ],
+})
+export class TopbarComponent {
+  private doctorService = inject(DoctorService);
+  readonly doctor = signal<Doctor | null>(null);
+
+  constructor() {
+    this.doctorService.getHomeDoctor().subscribe({
+      next: (d) => this.doctor.set(d),
+      error: () => this.doctor.set(null),
+    });
+  }
+}
