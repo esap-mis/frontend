@@ -4,12 +4,11 @@ import { DatePipe } from '@angular/common';
 import { ScheduleService } from '../../../core/services/schedule.service';
 import { Schedule } from '../../../core/models/schedule.models';
 import { Appointment } from '../../../core/models/appointment.models';
-import { ButtonComponent } from '../../../shared/components/button/button.component';
 
 @Component({
   selector: 'app-queue-page',
   standalone: true,
-  imports: [ButtonComponent, RouterLink, DatePipe],
+  imports: [RouterLink, DatePipe],
   template: `
     <div class="page">
       <div class="page-header">

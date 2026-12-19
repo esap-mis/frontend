@@ -17,10 +17,13 @@ export class ErrorInterceptor implements HttpInterceptor {
     return next.handle(req).pipe(
       tap({
         next: (event) => {
-          if (event instanceof HttpResponse && event.ok && event.status === 200) {
-            const msg = (event.body as any)?.message;
-            if (msg) {
-              this.notification.success(String(msg));
+          if (event instanceof HttpResponse) {
+            const httpResponse = event as HttpResponse<unknown>;
+            if (httpResponse.ok && httpResponse.status === 200) {
+              const msg = (httpResponse.body as any)?.message;
+              if (msg) {
+                this.notification.success(String(msg));
+              }
             }
           }
         },

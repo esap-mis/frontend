@@ -4,13 +4,12 @@ import { MedicalCardService } from '../../core/services/medical-card.service';
 import { MedicalCard } from '../../core/models/medical-record.models';
 import { PatientService } from '../../core/services/patient.service';
 import { Patient } from '../../core/models/patient.models';
-import { ButtonComponent } from '../../shared/components/button/button.component';
 import { TableComponent, TableColumn } from '../../shared/components/table/table.component';
 
 @Component({
   selector: 'app-medical-card-page',
   standalone: true,
-  imports: [ButtonComponent, TableComponent, RouterLink],
+  imports: [TableComponent, RouterLink],
   template: `
     <div class="page">
       <div class="page-header">
