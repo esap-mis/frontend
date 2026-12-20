@@ -17,17 +17,41 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
   standalone: true,
   imports: [ReactiveFormsModule, RouterLink, InputComponent, ButtonComponent],
   template: `
-    <div class="page">
+    <div class="doctor-page">
       <div class="page-header">
-        <h1>Врач</h1>
-        <a routerLink="/doctors" class="back">Назад к списку</a>
+        <div class="page-header-content">
+          <h1>Врач</h1>
+          <p class="page-subtitle">Данные врача и его расписание</p>
+        </div>
+        <a routerLink="/doctors" class="btn-back">← Назад к списку</a>
       </div>
       @if (doctor()) {
         <div class="doctor-card">
-          <div class="doctor-info">
-            <h2>{{ doctor()?.lastName }} {{ doctor()?.firstName }} {{ doctor()?.patronymic }}</h2>
-            <p class="spec">{{ doctor()?.specialization }}</p>
-            <p class="clinic">{{ doctor()?.clinic?.name }}</p>
+          <div class="doctor-header">
+            <div class="doctor-avatar">{{ doctor()?.lastName?.charAt(0) }}{{ doctor()?.firstName?.charAt(0) }}</div>
+            <div class="doctor-info">
+              <h2 class="doctor-name">{{ doctor()?.lastName }} {{ doctor()?.firstName }} {{ doctor()?.patronymic }}</h2>
+              <span class="doctor-spec-badge">{{ doctor()?.specialization }}</span>
+              <span class="doctor-clinic">{{ doctor()?.clinic?.name }}</span>
+            </div>
+          </div>
+          <div class="doctor-body">
+            <div class="doctor-field">
+              <span class="doctor-field-label">Специализация</span>
+              <span class="doctor-field-value">{{ doctor()?.specialization }}</span>
+            </div>
+            <div class="doctor-field">
+              <span class="doctor-field-label">Пол</span>
+              <span class="doctor-field-value">{{ doctor()?.gender === 1 ? 'Мужской' : 'Женский' }}</span>
+            </div>
+            <div class="doctor-field">
+              <span class="doctor-field-label">Клиника</span>
+              <span class="doctor-field-value">{{ doctor()?.clinic?.name }}</span>
+            </div>
+            <div class="doctor-field">
+              <span class="doctor-field-label">Приёмов</span>
+              <span class="doctor-field-value">{{ doctor()?.schedules?.length ?? 0 }}</span>
+            </div>
           </div>
           <div class="doctor-actions">
             <app-button variant="primary" (clicked)="editMode.set(true)">Редактировать</app-button>
@@ -35,7 +59,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
         </div>
         @if (editMode()) {
           <div class="edit-card">
-            <h3>Редактирование врача</h3>
+            <h3 class="edit-title">Редактирование врача</h3>
             <form [formGroup]="form" (ngSubmit)="onSubmit()" class="edit-form">
               <app-input label="Имя" formControlName="firstName" [error]="firstNameError() ?? ''"></app-input>
               <app-input label="Отчество" formControlName="patronymic"></app-input>
@@ -49,7 +73,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
           </div>
         }
         <div class="schedules-card">
-          <h3>Расписание</h3>
+          <h3 class="schedules-title">Расписание</h3>
           <p class="schedules-hint">Управление расписанием через модуль расписания.</p>
         </div>
       } @else {
@@ -59,24 +83,180 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
   `,
   styles: [
     `
-      .page { padding: 1.5rem; max-width: 900px; margin: 0 auto; }
-      .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
-      .page-header h1 { font-size: 1.5rem; font-weight: 700; color: #111827; margin: 0; }
-      .back { color: #dc2626; text-decoration: none; font-size: 0.875rem; }
-      .back:hover { text-decoration: underline; }
-      .doctor-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1.5rem; margin-bottom: 1rem; }
-      .doctor-info h2 { margin: 0 0 0.5rem 0; font-size: 1.25rem; color: #111827; }
-      .spec { color: #dc2626; font-weight: 600; margin: 0 0 0.25rem 0; }
-      .clinic { color: #6b7280; margin: 0; font-size: 0.875rem; }
-      .doctor-actions { margin-top: 1rem; }
-      .edit-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1.5rem; margin-bottom: 1rem; }
-      .edit-card h3 { margin: 0 0 1rem 0; font-size: 1.1rem; color: #111827; }
-      .edit-form { display: flex; flex-direction: column; gap: 1rem; }
-      .form-actions { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
-      .schedules-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1.5rem; }
-      .schedules-card h3 { margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #111827; }
-      .schedules-hint { color: #6b7280; margin: 0; font-size: 0.875rem; }
-      .empty { color: #6b7280; padding: 2rem; text-align: center; }
+      :host {
+        display: block;
+      }
+      .doctor-page {
+        padding: 1.5rem;
+        max-width: 900px;
+        margin: 0 auto;
+        background: #f8fafc;
+        min-height: calc(100vh - 60px);
+      }
+      .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+      }
+      .page-header-content h1 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0 0 0.25rem 0;
+        letter-spacing: -0.025em;
+      }
+      .page-subtitle {
+        color: #64748b;
+        font-size: 0.875rem;
+        margin: 0;
+      }
+      .btn-back {
+        display: inline-flex;
+        align-items: center;
+        color: #2563eb;
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+      .btn-back:hover {
+        color: #1d4ed8;
+        text-decoration: underline;
+      }
+      .doctor-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 1.75rem 2rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+      }
+      .doctor-header {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        margin-bottom: 1.5rem;
+      }
+      .doctor-avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: 700;
+        flex-shrink: 0;
+        box-shadow: 0 4px 6px -1px rgb(37 99 235 / 0.4);
+      }
+      .doctor-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .doctor-name {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin: 0;
+        letter-spacing: -0.025em;
+      }
+      .doctor-spec-badge {
+        display: inline-flex;
+        align-items: center;
+        background: #eff6ff;
+        color: #2563eb;
+        border: 1px solid #bfdbfe;
+        border-radius: 20px;
+        padding: 0.25rem 0.75rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        width: fit-content;
+      }
+      .doctor-clinic {
+        font-size: 0.875rem;
+        color: #64748b;
+      }
+      .doctor-body {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+      }
+      .doctor-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+      .doctor-field-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .doctor-field-value {
+        font-size: 0.9375rem;
+        color: #334155;
+        font-weight: 500;
+      }
+      .doctor-actions {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+      }
+      .edit-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 1.75rem 2rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+      }
+      .edit-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #1e293b;
+        margin: 0 0 1rem 0;
+      }
+      .edit-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .form-actions {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 0.5rem;
+      }
+      .schedules-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 1.5rem 2rem;
+      }
+      .schedules-title {
+        margin: 0 0 0.5rem 0;
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #1e293b;
+      }
+      .schedules-hint {
+        color: #64748b;
+        margin: 0;
+        font-size: 0.875rem;
+      }
+      .empty {
+        color: #64748b;
+        padding: 3rem;
+        text-align: center;
+        font-size: 1rem;
+      }
     `,
   ],
 })

@@ -74,8 +74,10 @@ import { TokenStorageService } from '../../../core/services/token-storage.servic
         flex-shrink: 0;
       }
       .account-meta {
+        margin-left: auto;
         display: flex;
         flex-direction: column;
+        align-items: flex-end;
         gap: 1px;
         min-width: 0;
       }

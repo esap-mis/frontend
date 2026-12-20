@@ -17,29 +17,49 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
   standalone: true,
   imports: [ReactiveFormsModule, RouterLink, InputComponent, ButtonComponent],
   template: `
-    <div class="page">
+    <div class="patient-page">
       <div class="page-header">
-        <h1>Пациент</h1>
-        <a routerLink="/patients" class="back">Назад к списку</a>
+        <div class="page-header-content">
+          <h1>Пациент</h1>
+          <p class="page-subtitle">Медицинская карта и личные данные</p>
+        </div>
+        <a routerLink="/patients" class="btn-back">← Назад к списку</a>
       </div>
       @if (patient()) {
         <div class="patient-card">
-          <div class="patient-info">
-            <h2>{{ patient()?.lastName }} {{ patient()?.firstName }} {{ patient()?.patronymic }}</h2>
-            <p class="field"><strong>Дата рождения:</strong> {{ patient()?.birthDate }}</p>
-            <p class="field"><strong>Пол:</strong> {{ patient()?.gender === 1 ? 'Мужской' : 'Женский' }}</p>
-            <p class="field"><strong>Телефон:</strong> {{ patient()?.phoneNumber }}</p>
-            <p class="field"><strong>E-mail:</strong> {{ patient()?.email }}</p>
-            <p class="field"><strong>Адрес:</strong> {{ patient()?.address }}</p>
+          <div class="patient-header">
+            <div class="patient-avatar">{{ patient()?.lastName?.charAt(0) }}{{ patient()?.firstName?.charAt(0) }}</div>
+            <div class="patient-info">
+              <h2 class="patient-name">{{ patient()?.lastName }} {{ patient()?.firstName }} {{ patient()?.patronymic }}</h2>
+              <span class="patient-gender-badge">{{ patient()?.gender === 1 ? 'Мужской' : 'Женский' }}</span>
+            </div>
+          </div>
+          <div class="patient-body">
+            <div class="patient-field">
+              <span class="patient-field-label">Дата рождения</span>
+              <span class="patient-field-value">{{ patient()?.birthDate }}</span>
+            </div>
+            <div class="patient-field">
+              <span class="patient-field-label">Телефон</span>
+              <span class="patient-field-value">{{ patient()?.phoneNumber }}</span>
+            </div>
+            <div class="patient-field">
+              <span class="patient-field-label">E-mail</span>
+              <span class="patient-field-value">{{ patient()?.email }}</span>
+            </div>
+            <div class="patient-field">
+              <span class="patient-field-label">Адрес</span>
+              <span class="patient-field-value">{{ patient()?.address }}</span>
+            </div>
           </div>
           <div class="patient-actions">
             <app-button variant="primary" (clicked)="editMode.set(true)">Редактировать</app-button>
-            <a [routerLink]="['/patients', patient()?.id, 'medical-card']" class="card-link">Открыть медкарту</a>
+            <a [routerLink]="['/patients', patient()?.id, 'medical-card']" class="link-card">Открыть медкарту</a>
           </div>
         </div>
         @if (editMode()) {
           <div class="edit-card">
-            <h3>Редактирование пациента</h3>
+            <h3 class="edit-title">Редактирование пациента</h3>
             <form [formGroup]="form" (ngSubmit)="onSubmit()" class="edit-form">
               <app-input label="Имя" formControlName="firstName" [error]="firstNameError() ?? ''"></app-input>
               <app-input label="Отчество" formControlName="patronymic"></app-input>
@@ -62,22 +82,165 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
   `,
   styles: [
     `
-      .page { padding: 1.5rem; max-width: 900px; margin: 0 auto; }
-      .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
-      .page-header h1 { font-size: 1.5rem; font-weight: 700; color: #111827; margin: 0; }
-      .back { color: #dc2626; text-decoration: none; font-size: 0.875rem; }
-      .back:hover { text-decoration: underline; }
-      .card-link { color: #2563eb; text-decoration: none; font-size: 0.875rem; margin-left: 0.75rem; }
-      .card-link:hover { text-decoration: underline; }
-      .patient-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1.5rem; margin-bottom: 1rem; }
-      .patient-info h2 { margin: 0 0 1rem 0; font-size: 1.25rem; color: #111827; }
-      .field { margin: 0.35rem 0; color: #374151; font-size: 0.9rem; }
-      .patient-actions { margin-top: 1rem; display: flex; gap: 0.5rem; align-items: center; }
-      .edit-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1.5rem; margin-bottom: 1rem; }
-      .edit-card h3 { margin: 0 0 1rem 0; font-size: 1.1rem; color: #111827; }
-      .edit-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
-      .form-actions { grid-column: 1 / -1; display: flex; gap: 0.75rem; margin-top: 0.5rem; }
-      .empty { color: #6b7280; padding: 2rem; text-align: center; }
+      :host {
+        display: block;
+      }
+      .patient-page {
+        padding: 1.5rem;
+        max-width: 900px;
+        margin: 0 auto;
+        background: #f8fafc;
+        min-height: calc(100vh - 60px);
+      }
+      .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+      }
+      .page-header-content h1 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0 0 0.25rem 0;
+        letter-spacing: -0.025em;
+      }
+      .page-subtitle {
+        color: #64748b;
+        font-size: 0.875rem;
+        margin: 0;
+      }
+      .btn-back {
+        display: inline-flex;
+        align-items: center;
+        color: #2563eb;
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+      .btn-back:hover {
+        color: #1d4ed8;
+        text-decoration: underline;
+      }
+      .patient-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 1.75rem 2rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+      }
+      .patient-header {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        margin-bottom: 1.5rem;
+      }
+      .patient-avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: 700;
+        flex-shrink: 0;
+        box-shadow: 0 4px 6px -1px rgb(37 99 235 / 0.4);
+      }
+      .patient-info {
+        flex: 1;
+      }
+      .patient-name {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin: 0 0 0.5rem 0;
+        letter-spacing: -0.025em;
+      }
+      .patient-gender-badge {
+        display: inline-flex;
+        align-items: center;
+        background: #eff6ff;
+        color: #2563eb;
+        border: 1px solid #bfdbfe;
+        border-radius: 20px;
+        padding: 0.25rem 0.75rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .patient-body {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+      }
+      .patient-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+      .patient-field-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .patient-field-value {
+        font-size: 0.9375rem;
+        color: #334155;
+        font-weight: 500;
+      }
+      .patient-actions {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+      }
+      .link-card {
+        color: #2563eb;
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+      .link-card:hover {
+        text-decoration: underline;
+      }
+      .edit-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 1.75rem 2rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+      }
+      .edit-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #1e293b;
+        margin: 0 0 1rem 0;
+      }
+      .edit-form {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+      }
+      .form-actions {
+        grid-column: 1 / -1;
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 0.5rem;
+      }
+      .empty {
+        color: #64748b;
+        padding: 3rem;
+        text-align: center;
+        font-size: 1rem;
+      }
     `,
   ],
 })
