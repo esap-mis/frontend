@@ -12,11 +12,11 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
     <button
       [attr.type]="type()"
       [class]="buttonClasses()"
-      [disabled]="disabled()"
+      [disabled]="disabled() || loading()"
       (click)="onClick()"
     >
-      <span *ngIf="loading()" class="spinner-sm mr-2"></span>
-      <ng-content></ng-content>
+      <span *ngIf="loading()" class="spinner-sm"></span>
+      <span *ngIf="!loading()"><ng-content></ng-content></span>
     </button>
   `,
   styles: [

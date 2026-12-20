@@ -3,6 +3,7 @@ import { NgIf } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Doctor } from '../../../core/models/doctor.models';
 import { DoctorService } from '../../../core/services/doctor.service';
+import { AuthService } from '../../../core/services/auth.service';
 import { AccountMenuComponent } from '../account-menu/account-menu.component';
 
 @Component({
@@ -19,6 +20,9 @@ import { AccountMenuComponent } from '../account-menu/account-menu.component';
         <div class="topbar-doctor" *ngIf="doctor()">
           <span class="doctor-name">{{ doctor()?.lastName }} {{ doctor()?.firstName }}</span>
           <span class="doctor-spec">{{ doctor()?.specialization }}</span>
+        </div>
+        <div class="topbar-user" *ngIf="!doctor() && currentUser()">
+          <span class="user-role">{{ roleLabel() }}</span>
         </div>
         <app-account-menu class="topbar-account" />
       </div>
@@ -68,6 +72,17 @@ import { AccountMenuComponent } from '../account-menu/account-menu.component';
         color: #6b7280;
         font-size: 0.75rem;
       }
+      .topbar-user {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin-right: 1rem;
+        font-size: 0.875rem;
+      }
+      .user-role {
+        color: #111827;
+        font-weight: 500;
+      }
       .topbar-account {
         margin-left: auto;
       }
@@ -76,12 +91,32 @@ import { AccountMenuComponent } from '../account-menu/account-menu.component';
 })
 export class TopbarComponent {
   private doctorService = inject(DoctorService);
+  private auth = inject(AuthService);
   readonly doctor = signal<Doctor | null>(null);
+  readonly currentUser = signal<any | null>(null);
 
   constructor() {
     this.doctorService.getHomeDoctor().subscribe({
       next: (d) => this.doctor.set(d),
       error: () => this.doctor.set(null),
     });
+    const user = this.auth.getCurrentUser();
+    if (user) {
+      this.currentUser.set(user);
+    }
+  }
+
+  roleLabel(): string {
+    const roles = this.currentUser()?.roles ?? [];
+    const roleMap: Record<string, string> = {
+      ROLE_ADMIN: 'Администратор',
+      ROLE_DOCTOR: 'Врач',
+      ROLE_CHIEF_DOCTOR: 'Зав. отделением',
+      ROLE_PATIENT: 'Пациент',
+    };
+    if (roles?.length) {
+      return roleMap[roles[0]] ?? roles[0];
+    }
+    return 'Пользователь';
   }
 }

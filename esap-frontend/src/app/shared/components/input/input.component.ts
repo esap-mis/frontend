@@ -70,7 +70,7 @@ export class InputComponent implements ControlValueAccessor {
   });
 
   writeValue(val: string): void {
-    // value is an input; parent controls the binding via formControlName
+    // value is driven by [value] binding from parent form state
   }
 
   registerOnChange(fn: (val: string) => void): void {

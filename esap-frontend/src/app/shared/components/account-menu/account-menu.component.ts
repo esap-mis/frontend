@@ -1,4 +1,4 @@
-import { Component, inject, signal, ElementRef, ViewChild } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { MenuComponent, MenuItem } from '../menu/menu.component';
 import { TokenStorageService } from '../../../core/services/token-storage.service';
 
@@ -9,12 +9,12 @@ import { TokenStorageService } from '../../../core/services/token-storage.servic
   template: `
     <div class="account-wrapper" (click)="toggle($event)">
       <button
-        #anchor
         class="account-button"
         type="button"
         aria-haspopup="true"
         [attr.aria-expanded]="open()"
         aria-label="Меню аккаунта"
+        (click)="$event.stopPropagation()"
       >
         <div class="account-avatar">{{ login?.charAt(0)?.toUpperCase() ?? '?' }}</div>
         <div class="account-meta">
@@ -141,7 +141,6 @@ import { TokenStorageService } from '../../../core/services/token-storage.servic
 })
 export class AccountMenuComponent {
   private tokenStorage = inject(TokenStorageService);
-  @ViewChild('anchor', { read: ElementRef }) anchor?: ElementRef<HTMLElement>;
   readonly open = signal(false);
 
   readonly login = this.tokenStorage.getLogin();

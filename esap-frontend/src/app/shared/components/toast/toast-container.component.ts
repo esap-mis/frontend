@@ -24,6 +24,8 @@ import { ToastComponent } from './toast.component';
         flex-direction: column;
         gap: 0.75rem;
         pointer-events: none;
+        max-height: 60vh;
+        overflow-y: auto;
       }
     `,
   ],

@@ -1,4 +1,4 @@
-import { Component, inject, signal, OnInit, input } from '@angular/core';
+import { Component, inject, signal, OnInit, input, OnDestroy } from '@angular/core';
 import { NgIf } from '@angular/common';
 import { OverlayRef } from '@angular/cdk/overlay';
 import { ButtonComponent } from '../button/button.component';
@@ -84,17 +84,27 @@ export interface ModalData {
     `,
   ],
 })
-export class ModalComponent implements OnInit {
+export class ModalComponent implements OnInit, OnDestroy {
   readonly modal = inject(ModalService);
   readonly title = input('');
 
   private overlayRef?: OverlayRef;
+  private readonly escListener = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') {
+      this.close();
+    }
+  };
 
   ngOnInit(): void {
     const data = (this as any).data as ModalData | undefined;
     if (data?.close) {
       this.close = data.close;
     }
+    document.addEventListener('keydown', this.escListener);
+  }
+
+  ngOnDestroy(): void {
+    document.removeEventListener('keydown', this.escListener);
   }
 
   setOverlayRef(ref: OverlayRef): void {
