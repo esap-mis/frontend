@@ -37,8 +37,9 @@ import { AccountMenuComponent } from '../account-menu/account-menu.component';
         right: 0;
         height: 60px;
         background: #ffffff;
-        border-bottom: 1px solid #e5e7eb;
+        border-bottom: 1px solid #e2e8f0;
         z-index: 15;
+        box-shadow: var(--shadow-sm);
       }
       .topbar-inner {
         display: flex;
@@ -50,8 +51,10 @@ import { AccountMenuComponent } from '../account-menu/account-menu.component';
       .brand-link {
         font-size: 1.25rem;
         font-weight: 700;
-        color: #111827;
+        color: #2563eb;
         text-decoration: none;
+        font-family: var(--font-heading);
+        letter-spacing: -0.025em;
       }
       .topbar-spacer {
         flex: 1;
@@ -65,11 +68,11 @@ import { AccountMenuComponent } from '../account-menu/account-menu.component';
         font-size: 0.875rem;
       }
       .doctor-name {
-        color: #111827;
-        font-weight: 500;
+        color: #0f172a;
+        font-weight: 600;
       }
       .doctor-spec {
-        color: #6b7280;
+        color: #64748b;
         font-size: 0.75rem;
       }
       .topbar-user {
@@ -80,8 +83,8 @@ import { AccountMenuComponent } from '../account-menu/account-menu.component';
         font-size: 0.875rem;
       }
       .user-role {
-        color: #111827;
-        font-weight: 500;
+        color: #0f172a;
+        font-weight: 600;
       }
       .topbar-account {
         margin-left: auto;

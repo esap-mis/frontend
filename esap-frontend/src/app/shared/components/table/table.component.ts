@@ -51,9 +51,10 @@ export interface TableColumn {
     `
       .table-container {
         overflow-x: auto;
-        border: 1px solid #e5e7eb;
-        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
         background: #ffffff;
+        box-shadow: var(--shadow-sm);
       }
       .table {
         width: 100%;
@@ -66,26 +67,29 @@ export interface TableColumn {
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.05em;
-        color: #6b7280;
-        border-bottom: 1px solid #e5e7eb;
-        background: #f9fafb;
+        color: #64748b;
+        border-bottom: 1px solid #f1f5f9;
+        background: #f8fafc;
       }
       .table-row {
-        border-bottom: 1px solid #e5e7eb;
+        border-bottom: 1px solid #f1f5f9;
         transition: background 0.15s;
       }
       .table-row:last-child {
         border-bottom: none;
       }
+      .table-row:hover {
+        background: #f8fafc;
+      }
       .table-cell {
-        padding: 0.75rem 1rem;
-        font-size: 0.875rem;
-        color: #111827;
+        padding: 0.875rem 1rem;
+        font-size: 0.9375rem;
+        color: #334155;
       }
       .table-empty {
         padding: 1.5rem;
         text-align: center;
-        color: #6b7280;
+        color: #64748b;
         font-size: 0.875rem;
       }
     `,

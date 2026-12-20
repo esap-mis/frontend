@@ -37,8 +37,8 @@ export interface NavItem {
       .sidebar {
         width: 250px;
         height: 100vh;
-        background: #1f2937;
-        color: #e5e7eb;
+        background: #1e293b;
+        color: #e2e8f0;
         display: flex;
         flex-direction: column;
         position: fixed;
@@ -51,7 +51,7 @@ export interface NavItem {
         font-size: 1.25rem;
         font-weight: 700;
         color: #ffffff;
-        border-bottom: 1px solid #374151;
+        border-bottom: 1px solid #334155;
       }
       .sidebar-nav {
         padding: 1rem;
@@ -62,7 +62,7 @@ export interface NavItem {
         font-size: 0.7rem;
         text-transform: uppercase;
         letter-spacing: 0.05em;
-        color: #9ca3af;
+        color: #94a3b8;
         margin: 0 0 0.75rem 0;
         padding-left: 0.5rem;
       }
@@ -71,11 +71,12 @@ export interface NavItem {
         align-items: center;
         gap: 0.75rem;
         padding: 0.625rem 0.75rem;
-        border-radius: 6px;
+        border-radius: 10px;
         color: #cbd5e1;
         text-decoration: none;
         font-size: 0.875rem;
-        transition: background 0.2s, color 0.2s;
+        font-weight: 500;
+        transition: all 0.2s;
         cursor: pointer;
       }
       .nav-item.hidden {
@@ -83,8 +84,8 @@ export interface NavItem {
       }
       .nav-item:hover,
       .nav-item.active {
-        background: #374151;
-        color: #ffffff;
+        background: #eff6ff;
+        color: #2563eb;
       }
       .nav-icon {
         width: 1.25rem;
