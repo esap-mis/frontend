@@ -1,6 +1,5 @@
 import { Component, input, output } from '@angular/core';
 import { NgIf } from '@angular/common';
-
 export interface MenuItem {
   label?: string;
   separator?: boolean;
@@ -14,7 +13,7 @@ export interface MenuItem {
   imports: [NgIf],
   template: `
     <div class="menu-panel" role="menu">
-      @for (item of items; track item.label ?? item.separator) {
+      @for (item of items(); track item.label ?? item.separator) {
         @if (item.separator) {
           <div class="menu-divider" role="separator"></div>
         } @else {
@@ -73,7 +72,7 @@ export interface MenuItem {
   ],
 })
 export class MenuComponent {
-  items: MenuItem[] = [];
+  items = input<MenuItem[]>([]);
   readonly itemClick = output<MenuItem>();
 
   onItemClick(item: MenuItem): void {

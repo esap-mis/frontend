@@ -13,7 +13,9 @@ import { LoadingService } from './core/services/loading.service';
   template: `
     <app-sidebar />
     <app-topbar />
-    <router-outlet />
+    <main class="page-content">
+      <router-outlet />
+    </main>
     <app-toast-container />
     <app-spinner [loading]="loading.isLoading()" message="Выполнение операции..." />
   `,
@@ -24,12 +26,20 @@ import { LoadingService } from './core/services/loading.service';
         min-height: 100vh;
         background: #f3f4f6;
       }
+      .page-content {
+        margin-left: 250px;
+        padding-top: 60px;
+        min-height: calc(100vh - 60px);
+      }
       @media (max-width: 992px) {
         app-sidebar {
           display: none;
         }
         .topbar {
           left: 0 !important;
+        }
+        .page-content {
+          margin-left: 0;
         }
       }
     `,
